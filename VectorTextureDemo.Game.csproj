@@ -1,0 +1,18 @@
+<Project Sdk="Godot.NET.Sdk/4.8.0-rc.1">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Nullable>enable</Nullable>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <DebugSymbols Condition="'$(Configuration)' == 'Release'">false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Host/**/*.cs" />
+    <EmbeddedResource Include="Livery/Art/tiled_demo.svg" LogicalName="Livery.tiled_demo.svg" />
+    <PackageReference Include="2dog.godotsharp" Version="$(TwoDogVersion)" />
+    <PackageReference Include="Remora.MSDFGen" Version="2.0.0" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Configuration)' == 'Debug' Or '$(Configuration)' == 'Editor'">
+    <PackageReference Include="2dog.godotsharp.editor" Version="$(TwoDogVersion)" />
+  </ItemGroup>
+</Project>

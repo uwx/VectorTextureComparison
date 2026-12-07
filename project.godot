@@ -1,0 +1,32 @@
+config_version=5
+
+[application]
+config/name="Vector Texture Comparison"
+run/main_scene="res://Scenes/livery_demo.tscn"
+config/features=PackedStringArray("4.8", "C#", "Forward Plus")
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[dotnet]
+project/assembly_name="VectorTextureDemo.Game"
+
+[rendering]
+rendering_device/driver.windows="d3d12"
+
+[shader_globals]
+ps1_affine={
+"type": "bool",
+"value": false
+}
+ps1_vertex_snap={
+"type": "float",
+"value": 0.0
+}
+ps1_hard_shadows={
+"type": "bool",
+"value": false
+}

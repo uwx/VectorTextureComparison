@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <TwoDogVersion>4.8.0.225-rc1</TwoDogVersion>
+    <TwoDogNativesVersion>4.8.0.225</TwoDogNativesVersion>
+    <TwoDogGodotVersion>4.8.0-rc.1</TwoDogGodotVersion>
+  </PropertyGroup>
+</Project>
