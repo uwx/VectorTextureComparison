@@ -1,0 +1,14 @@
+[remap]
+
+importer="vector_texture.compiled_fills"
+importer_version=1
+type="ShaderMaterial"
+uid="uid://coys7fj6x64x1"
+path="res://.godot/imported/compiled_demo.svg-2279f669abd4721bf2e884c76589c829.res"
+
+[deps]
+
+source_file="res://Livery/Art/compiled_demo.svg"
+dest_files=["res://.godot/imported/compiled_demo.svg-2279f669abd4721bf2e884c76589c829.res"]
+
+[params]

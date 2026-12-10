@@ -22,7 +22,7 @@ namespace Ravg;
 ///     the winding number just inside, then blocks at every height where that number changes. See
 ///     <see cref="BuildCorrections"/>.
 /// </summary>
-public static class RavgEncoder
+public static partial class RavgEncoder
 {
     /// <summary>Words per stream row. The shader divides a word index by this.</summary>
     public const int StreamWidthWords = 1024;
@@ -153,18 +153,26 @@ public static class RavgEncoder
 
         /// <summary>Constant fills with no stroke are the only layers that can be full-coverage cells.</summary>
         public bool IsSolidFill => (Flags & LayerFill) != 0 && (Flags & (LayerStroke | LayerFillGradient)) == 0;
+
+        public bool IsOpaqueFill => FillGradient?.Opaque ?? Fill.A == 1f;
     }
 
     /// <summary>A stream-ready gradient: its ramp row and the user->gradient matrix.</summary>
     readonly struct GradientDesc
     {
+        public readonly (Color Start, Color End)? LinearRamp;
+        public readonly bool Opaque;
         public readonly int Type;    // 0 linear, 1 radial
         public readonly int RampRow;
         public readonly int Spread;  // 0 pad, 1 reflect, 2 repeat
         public readonly float M00, M10, M01, M11, TX, TY;
 
-        public GradientDesc(int type, int rampRow, int spread, float[] xform, float span)
+        public GradientDesc(int type, int rampRow, int spread, float[] xform, float span,
+            List<(float Offset, Color Color)> stops)
         {
+            LinearRamp = stops.Count == 2 && stops[0].Offset == 0f && stops[1].Offset == 1f
+                ? (stops[0].Color, stops[1].Color) : null;
+            Opaque = stops.TrueForAll(stop => stop.Color.A == 1f);
             Type = type;
             RampRow = rampRow;
             Spread = spread;
@@ -344,7 +352,7 @@ public static class RavgEncoder
 
         ramps.Add(BuildRampRow(stops));
         int type = paintType == (sbyte)NSVGpaintType.NSVG_PAINT_RADIAL_GRADIENT ? 1 : 0;
-        return new GradientDesc(type, ramps.Count - 1, gradient.spread, xform, span);
+        return new GradientDesc(type, ramps.Count - 1, gradient.spread, xform, span, stops);
     }
 
     /// <summary>One 256-entry row of premultiplied linear colour, interpolated between the stops.</summary>

@@ -3,11 +3,13 @@ using Godot;
 
 namespace Livery;
 
-/// <summary>Three cubes comparing tiled colour MSDF, raster, and RAVG on the same SVG.</summary>
+/// <summary>Four cubes comparing renderers on the same SVG.</summary>
 public partial class LiveryDemo : Node3D
 {
     [Export] public ShaderMaterial? TiledMaterial { get; set; }
     [Export] public ShaderMaterial? RavgMaterial { get; set; }
+
+    [Export] public ShaderMaterial? CompiledMaterial { get; set; }
 
     bool _capture;
     int _frames;
@@ -29,6 +31,7 @@ public partial class LiveryDemo : Node3D
             tiled,
             raster,
             RavgMaterial ?? throw new InvalidOperationException("Assign an imported RAVG material to the demo."),
+            CompiledMaterial ?? throw new InvalidOperationException("Assign an imported compiled fill material to the demo."),
         ];
         AddChild(new WorldEnvironment
         {
@@ -57,10 +60,10 @@ public partial class LiveryDemo : Node3D
         });
 
         var body = new StandardMaterial3D { AlbedoColor = new Color("#e8e1cf"), Roughness = 0.8f };
-        string[] names = ["TILED MSDF", "RASTER", "RAVG"];
+        string[] names = ["TILED MSDF", "RASTER", "RAVG", "COMPILED FILLS"];
         for (int i = 0; i < names.Length; i++)
         {
-            var cube = new Node3D { Name = names[i], Position = new Vector3((i - 1) * 2.45f, 0f, 0f) };
+            var cube = new Node3D { Name = names[i], Position = new Vector3((i - (names.Length - 1) * 0.5f) * 2.45f, 0f, 0f) };
             AddChild(cube);
             cube.AddChild(new MeshInstance3D
             {
@@ -91,7 +94,7 @@ public partial class LiveryDemo : Node3D
         };
         controls.AddThemeFontSizeOverride("font_size", 15);
         overlay.AddChild(controls);
-        GD.Print("Livery: tiled MSDF, raster, and RAVG cubes ready");
+        GD.Print("Livery: tiled MSDF, raster, RAVG, and compiled fill cubes ready");
     }
 
     public override void _UnhandledInput(InputEvent @event)

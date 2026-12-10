@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="128" viewBox="0 0 192 128">
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="16" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="reflect">
+      <stop offset="0" stop-color="white" stop-opacity=".15"/>
+      <stop offset=".49" stop-color="white" stop-opacity=".15"/>
+      <stop offset=".51" stop-color="white" stop-opacity=".9"/>
+      <stop offset="1" stop-color="white" stop-opacity=".5"/>
+    </linearGradient>
+  </defs>
+  <!-- Two same-winding contours, with even-odd holes. -->
+  <path fill="white" fill-rule="evenodd" d="M4 31 C4 0 60 0 60 31 S4 62 4 31 Z M15 31 C15 15 49 15 49 31 S15 47 15 31 Z"/>
+  <!-- A nonzero overlap within one fill. -->
+  <path fill="white" d="M64 13 H92 V48 H64 Z M80 24 H107 V56 H80 Z"/>
+  <!-- Self-intersection and an acute reentrant corner. -->
+  <path fill="white" fill-rule="evenodd" d="M146 3 L161 52 L117 21 L174 21 L129 53 Z"/>
+  <!-- Subpixel widths and tips at the left, shallow and high-curvature curves at the right. -->
+  <path fill="white" d="M4 74 L64 62 L4 74.42 Z M4 84 L64 69 L4 85 Z M4 96 L64 75 L4 98 Z M4 111 L64 82 L4 114 Z"/>
+  <path fill="url(#ink)" d="M69 65 Q91 96 118 62 C133 48 156 68 184 64 L184 107 C146 102 134 123 106 106 Q84 88 69 115 Z"/>
+  <circle cx="133" cy="95" r="23" fill="white" fill-opacity=".45"/>
+  <path fill="white" d="M70 122 Q90 111 112 122 Q90 127 70 122 Z"/>
+  <rect width="192" height="128" opacity="0"/>
+  <rect width="192" height="128" display="none"/>
+</svg>

@@ -1,0 +1,14 @@
+[remap]
+
+importer="vector_texture.compiled_fills"
+importer_version=1
+type="ShaderMaterial"
+uid="uid://dugau5yik68y8"
+path="res://.godot/imported/fill_cases.svg-c9be658d0da2fa0a04a786969ea5ad63.res"
+
+[deps]
+
+source_file="res://Validation/fill_cases.svg"
+dest_files=["res://.godot/imported/fill_cases.svg-c9be658d0da2fa0a04a786969ea5ad63.res"]
+
+[params]
