@@ -4,9 +4,10 @@ extends EditorPlugin
 const IMPORTER_PATHS := [
 	"res://addons/vector_texture/TiledMsdfImporter.cs",
 	"res://addons/vector_texture/RavgImporter.cs",
+	"res://addons/vector_texture/CompiledFillImporter.cs",
 ]
 
-var _importers: Array[EditorImportPlugin] = [null, null]
+var _importers: Array[EditorImportPlugin] = [null, null, null]
 var _retry_seconds := 0.0
 
 
@@ -41,4 +42,4 @@ func _exit_tree() -> void:
 	for importer in _importers:
 		if is_instance_valid(importer):
 			remove_import_plugin(importer)
-	_importers = [null, null]
+	_importers = [null, null, null]

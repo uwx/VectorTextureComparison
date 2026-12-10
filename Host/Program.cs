@@ -15,8 +15,8 @@ internal static class Program
         {
             var scene = engine.Tree.CurrentScene;
             if (scene is null || !scene.HasNode("TILED MSDF") ||
-                !scene.HasNode("RASTER") || !scene.HasNode("RAVG"))
-                throw new InvalidOperationException("The standalone demo did not initialize all three comparison cubes.");
+                !scene.HasNode("RASTER") || !scene.HasNode("RAVG") || !scene.HasNode("COMPILED FILLS"))
+                throw new InvalidOperationException("The standalone demo did not initialize all four comparison cubes.");
             // Include the copyright attribution and exact license text embedded in this engine build.
             var text = new StringBuilder();
             text.AppendLine("Godot Engine and bundled third-party components")

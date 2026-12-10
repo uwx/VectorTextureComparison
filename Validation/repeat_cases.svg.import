@@ -1,0 +1,14 @@
+[remap]
+
+importer="vector_texture.compiled_fills"
+importer_version=1
+type="ShaderMaterial"
+uid="uid://comwrsvnunsll"
+path="res://.godot/imported/repeat_cases.svg-17afb31d057bac7cf6b534debfba1959.res"
+
+[deps]
+
+source_file="res://Validation/repeat_cases.svg"
+dest_files=["res://.godot/imported/repeat_cases.svg-17afb31d057bac7cf6b534debfba1959.res"]
+
+[params]
