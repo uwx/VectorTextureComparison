@@ -8,11 +8,20 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="Host/**/*.cs" />
-    <EmbeddedResource Include="Livery/Art/tiled_demo.svg" LogicalName="Livery.tiled_demo.svg" />
+    <!-- The submodule is a referenced project, not part of this assembly. Godot's SDK globs **/*.cs. -->
+    <Compile Remove="external/**/*.cs" />
     <PackageReference Include="2dog.godotsharp" Version="$(TwoDogVersion)" />
-    <PackageReference Include="Remora.MSDFGen" Version="2.0.0" />
+    <!-- Patched fork of Remora.MSDFGen (submodule): guards NonZeroSign against the NaN that a
+         degenerate cubic produces, which otherwise aborts MSDF generation for dense traces. -->
+    <ProjectReference Include="external/Remora.MSDFGen/Remora.MSDFGen/Remora.MSDFGen.csproj" />
   </ItemGroup>
   <ItemGroup Condition="'$(Configuration)' == 'Debug' Or '$(Configuration)' == 'Editor'">
     <PackageReference Include="2dog.godotsharp.editor" Version="$(TwoDogVersion)" />
+  </ItemGroup>
+  <!-- Import-time boolean composition (Livery/PaintComposition.cs) is #if TOOLS, and the Godot SDK defines
+       TOOLS only for Configuration == Debug. SkiaSharp is native code, so it is confined to that one
+       configuration: export, Editor, web and NativeAOT builds compile the stub instead. -->
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <PackageReference Include="SkiaSharp" Version="3.119.4" PrivateAssets="all" />
   </ItemGroup>
 </Project>

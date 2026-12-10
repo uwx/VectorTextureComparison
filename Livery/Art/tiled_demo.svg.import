@@ -1,0 +1,14 @@
+[remap]
+
+importer="vector_texture.tiled_msdf"
+type="ShaderMaterial"
+uid="uid://cons8a0obovv2"
+path="res://.godot/imported/tiled_demo.svg-9e648ff43f313f1bb731597742d4182c.res"
+
+[deps]
+
+source_file="res://Livery/Art/tiled_demo.svg"
+dest_files=["res://.godot/imported/tiled_demo.svg-9e648ff43f313f1bb731597742d4182c.res"]
+
+[params]
+

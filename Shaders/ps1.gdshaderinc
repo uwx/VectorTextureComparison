@@ -54,7 +54,10 @@ vec3 ps1_resolve(vec3 smooth_value, vec3 premultiplied, float w) {
 //
 // A light() replaces the built-in lighting, so this does the diffuse itself, the same as the built-in
 // Lambert. There is no specular to lose: the PS1 look has none.
+// Define PS1_DEFAULT_LIGHTING before including this file to retain Godot's built-in lighting.
+#ifndef PS1_DEFAULT_LIGHTING
 void light() {
 	float lit = (ps1_hard_shadows && LIGHT_IS_DIRECTIONAL) ? step(0.5, ATTENUATION) : ATTENUATION;
 	DIFFUSE_LIGHT += clamp(dot(NORMAL, LIGHT), 0.0, 1.0) * lit * LIGHT_COLOR / PI;
 }
+#endif

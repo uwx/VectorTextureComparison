@@ -11,12 +11,14 @@ namespace Ravg;
 ///
 /// Must be called on the main thread: it creates Godot resources.
 /// </summary>
-public static class RavgMaterial
+[Tool]
+[GlobalClass]
+public partial class RavgMaterial : ShaderMaterial
 {
     public const string ShaderPath = "res://Shaders/ravg.gdshader";
 
     /// <summary>Builds the material, or returns null (with a log line) when the shader will not load.</summary>
-    public static ShaderMaterial? Create(RavgEncoding encoding, Color tint, float opacity = 1f, int sampleLimit = 8)
+    public static RavgMaterial? Create(RavgEncoding encoding, Color tint, float opacity = 1f, int sampleLimit = 8)
     {
         Shader? shader = GD.Load<Shader>(ShaderPath);
         if (shader is null)
@@ -25,7 +27,7 @@ public static class RavgMaterial
             return null;
         }
 
-        var material = new ShaderMaterial { Shader = shader };
+        var material = new RavgMaterial { Shader = shader };
         material.SetShaderParameter("cell_stream", Texture(encoding.Stream, RavgEncoder.StreamWidthWords, encoding.StreamRows));
         material.SetShaderParameter("indirection",
             Texture(encoding.Indirection, encoding.CellsX, encoding.CellsY));

@@ -5,6 +5,10 @@ config/name="Vector Texture Comparison"
 run/main_scene="res://Scenes/livery_demo.tscn"
 config/features=PackedStringArray("4.8", "C#", "Forward Plus")
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/vector_texture/plugin.cfg")
+
 [display]
 window/size/viewport_width=1280
 window/size/viewport_height=720

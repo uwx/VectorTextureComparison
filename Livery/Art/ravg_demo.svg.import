@@ -1,0 +1,14 @@
+[remap]
+
+importer="vector_texture.ravg"
+type="ShaderMaterial"
+uid="uid://bkdoiap0db7mc"
+path="res://.godot/imported/ravg_demo.svg-6d72009c5d7a9111136bae52ced4eccf.res"
+
+[deps]
+
+source_file="res://Livery/Art/ravg_demo.svg"
+dest_files=["res://.godot/imported/ravg_demo.svg-6d72009c5d7a9111136bae52ced4eccf.res"]
+
+[params]
+

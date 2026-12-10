@@ -6,6 +6,9 @@ namespace Livery;
 /// <summary>Three cubes comparing tiled colour MSDF, raster, and RAVG on the same SVG.</summary>
 public partial class LiveryDemo : Node3D
 {
+    [Export] public ShaderMaterial? TiledMaterial { get; set; }
+    [Export] public ShaderMaterial? RavgMaterial { get; set; }
+
     bool _capture;
     int _frames;
 
@@ -17,18 +20,16 @@ public partial class LiveryDemo : Node3D
         GetWindow().ContentScaleMode = Window.ContentScaleModeEnum.CanvasItems;
         _capture = OS.GetEnvironment("LIVERY_CAPTURE") == "1";
 
-        using var source = typeof(LiveryDemo).Assembly.GetManifestResourceStream("Livery.tiled_demo.svg")
-            ?? throw new InvalidOperationException("The embedded livery SVG is missing.");
-        using var reader = new System.IO.StreamReader(source);
-        string svg = reader.ReadToEnd();
-        if (string.IsNullOrEmpty(svg)) throw new InvalidOperationException("Cannot read tiled demo SVG.");
-        TiledLivery tiled = TiledLivery.Bake(svg);
-        ShaderMaterial msdf = tiled.CreateMaterial();
-        ShaderMaterial raster = tiled.CreateMaterial();
+        ShaderMaterial tiled = TiledMaterial
+            ?? throw new InvalidOperationException("Assign an imported tiled MSDF material to the demo.");
+        var raster = (ShaderMaterial)tiled.Duplicate();
         raster.SetShaderParameter("raster_only", true);
-        ShaderMaterial ravg = Ravg.RavgMaterial.Create(Ravg.RavgEncoder.Encode(svg), Colors.White)
-            ?? throw new InvalidOperationException("Cannot create RAVG material.");
-        ShaderMaterial[] materials = [msdf, raster, ravg];
+        ShaderMaterial[] materials =
+        [
+            tiled,
+            raster,
+            RavgMaterial ?? throw new InvalidOperationException("Assign an imported RAVG material to the demo."),
+        ];
         AddChild(new WorldEnvironment
         {
             Environment = new Godot.Environment
@@ -90,7 +91,7 @@ public partial class LiveryDemo : Node3D
         };
         controls.AddThemeFontSizeOverride("font_size", 15);
         overlay.AddChild(controls);
-        GD.Print($"Livery: tiled MSDF ({tiled.EntryCount} tile layers), raster, and RAVG cubes ready");
+        GD.Print("Livery: tiled MSDF, raster, and RAVG cubes ready");
     }
 
     public override void _UnhandledInput(InputEvent @event)

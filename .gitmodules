@@ -1,0 +1,4 @@
+[submodule "external/Remora.MSDFGen"]
+	path = external/Remora.MSDFGen
+	url = https://github.com/Remora/Remora.MSDFGen.git
+	branch = main

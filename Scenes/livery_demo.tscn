@@ -1,6 +1,10 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://Livery/LiveryDemo.cs" id="1_demo"]
+[ext_resource type="ShaderMaterial" path="res://Livery/Art/tiled_demo.svg" id="2_tiled"]
+[ext_resource type="ShaderMaterial" path="res://Livery/Art/ravg_demo.svg" id="3_ravg"]
 
 [node name="LiveryDemo" type="Node3D"]
 script = ExtResource("1_demo")
+TiledMaterial = ExtResource("2_tiled")
+RavgMaterial = ExtResource("3_ravg")
